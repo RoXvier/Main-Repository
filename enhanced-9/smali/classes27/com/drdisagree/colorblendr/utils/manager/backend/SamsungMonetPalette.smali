@@ -268,6 +268,27 @@
 
     .line 21
     :cond_1
+    if-nez v1, :cond_2
+
+    sget-object v2, Lcom/drdisagree/colorblendr/data/common/Utilities;->INSTANCE:Lcom/drdisagree/colorblendr/data/common/Utilities;
+
+    invoke-virtual {v2}, Lcom/drdisagree/colorblendr/data/common/Utilities;->getSamsungPaletteOriginalState()Ljava/lang/Boolean;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_2
+
+    invoke-virtual {v2}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_2
+
+    const-string v2, "cmd overlay enable android:SemWT_G_MonetPalette"
+
+    invoke-interface {p1, v2}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+
+    :cond_2
     const/4 v2, 0x1
 
     return v2

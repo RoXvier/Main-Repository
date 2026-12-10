@@ -1,18 +1,20 @@
-# ColorBlendr Enhanced 3.1.3-enhanced.8
+# ColorBlendr Enhanced 3.1.3-enhanced.9
 
 Branch `colorblendr-enhanced` of this repository holds only ColorBlendr Enhanced; it shares no history with the other branches.
 
-Package `com.drdisagree.colorblendr.samsungfix` · versionCode `58`
+Package `com.drdisagree.colorblendr.samsungfix` · versionCode `60`
 
 Reference APK SHA-256  
-`ece0047dd52e27fabc2e685c3a377fd06635758d11e450d3a3795aa610ee729e`
+`3293c21719820c038cf48653da8888a175e589beeefe0b6420aa235423075bb6`
 
 Signing certificate SHA-256  
 `7c99994e53139c22560d38b37824464fa56407f41d9355b698f7bd8cbbdc18c0`
 
 ## 简体中文
 
-`enhanced-8/` 是 .8 的可重组工程。它等于 .6 加一处修正：非三星设备的壁纸取色改回与官方 v3.1.3 完全相同的做法。三星的取色和手动刷新没有改动，也不包含 .7 的免 Root 风格。重组与签名命令见 `BUILD.txt`。
+`enhanced-9/` 是 .9 的可重组工程。.9 的行为与 .8 相同，只多了一处三星上的善后（见下一段）。.8 等于 .6 加一处修正：非三星设备的壁纸取色改回与官方 v3.1.3 完全相同的做法。三星的取色和手动刷新没有改动，也不包含 .7 的免 Root 风格。重组与签名命令见 `BUILD.txt`。
+
+.9 在三星上多做的一件事：如果三星的 Google 调色板层（`android:SemWT_G_MonetPalette`）是关着的，而记录显示它原本是开着的，套用时会把它重新打开。这是为了收拾两个测试版（3.1.3-enhanced.9-testA / -testB，versionCode 59）留下的状态。那两个测试版用来确认：读取色调色板（`android:color/system_accent*`、`system_neutral*`）的应用，例如 FlClash 和桌面小部件，在 One UI 上免 Root 能不能跟随 ColorBlendr。结论是不能：把那一层关掉再打开没有任何变化；让它保持关闭时，这些颜色退回默认色，而 Google 应用仍然是 ColorBlendr 的配色（2026-12-10 由机主在 Galaxy 实机测试）。这些颜色只来自三星那一层，而改写它需要系统权限。改动和两个测试方案都在 `samsung-palette/patch.py`，`samsung-palette/test/` 用一个记录指令的假 shell 执行打包后的类。.9 可直接覆盖安装 .8 和两个测试版。
 
 .6 的问题：非三星设备没有走官方的取色流程，而是走了 .6 自己写的一套。静态壁纸时，它在提取出的颜色后面又追加了系统回报的颜色（最多三个），所以颜色列表比官方多；读不到壁纸文件时，它用系统回报的颜色，官方用的是内置壁纸；动态壁纸而系统没有回报颜色时，它不会像官方那样改用壁纸缩略图；壁纸颜色变化后，它可能保留之前选的颜色，官方是取第一个颜色。.8 里非三星设备改走 `StockWallpaperColors`，它是官方 `getWallpaperColors` 的逐行移植；壁纸颜色变化后的种子色取第一个颜色。
 
@@ -26,7 +28,9 @@ Signing certificate SHA-256
 
 ## 廣東話（香港）
 
-`enhanced-8/` 係 .8 可以重新組裝嘅工程。佢等於 .6 加一處修正：非三星裝置嘅牆紙取色改返同官方 v3.1.3 完全一樣嘅做法。三星嘅取色同手動刷新冇改過，亦都唔包 .7 嘅免 Root 風格。重新組裝同簽名嘅指令喺 `BUILD.txt`。
+`enhanced-9/` 係 .9 可以重新組裝嘅工程。.9 嘅行為同 .8 一樣，只係多咗一處三星上面嘅善後（睇下一段）。.8 等於 .6 加一處修正：非三星裝置嘅牆紙取色改返同官方 v3.1.3 完全一樣嘅做法。三星嘅取色同手動刷新冇改過，亦都唔包 .7 嘅免 Root 風格。重新組裝同簽名嘅指令喺 `BUILD.txt`。
+
+.9 喺三星上面做多咗嘅一件事：如果三星嘅 Google 調色盤層（`android:SemWT_G_MonetPalette`）係熄咗，而紀錄顯示佢原本係開住，套用嗰陣會將佢重新開返。呢個係為咗執返兩個測試版（3.1.3-enhanced.9-testA / -testB，versionCode 59）留低嘅狀態。嗰兩個測試版用嚟確認：讀取色調色板（`android:color/system_accent*`、`system_neutral*`）嘅應用程式，例如 FlClash 同主畫面小工具，喺 One UI 上面免 Root 可唔可以跟隨 ColorBlendr。結論係唔可以：將嗰一層熄咗再開返完全冇變化；令佢保持熄咗嗰陣，呢啲顏色退返預設色，而 Google 應用程式仍然係 ColorBlendr 嘅配色（2026-12-10 由機主喺 Galaxy 實機測試）。呢啲顏色只係嚟自三星嗰一層，而改寫佢需要系統權限。改動同兩個測試方案都喺 `samsung-palette/patch.py`，`samsung-palette/test/` 用一個記錄指令嘅假 shell 執行打包之後嘅類別。.9 可以直接覆蓋安裝 .8 同兩個測試版。
 
 .6 嘅問題：非三星裝置冇行官方嘅取色流程，而係行咗 .6 自己寫嘅一套。靜態牆紙嗰陣，佢喺抽取出嚟嘅顏色後面又加多咗系統回報嘅顏色（最多三個），所以顏色清單比官方多；讀唔到牆紙檔案嗰陣，佢用系統回報嘅顏色，官方用嘅係內置牆紙；動態牆紙而系統冇回報顏色嗰陣，佢唔會好似官方咁改用牆紙縮圖；牆紙顏色變咗之後，佢可能保留之前揀嘅顏色，官方係攞第一個顏色。.8 入面非三星裝置改行 `StockWallpaperColors`，佢係官方 `getWallpaperColors` 嘅逐行移植；牆紙顏色變咗之後嘅種子色攞第一個顏色。
 
@@ -40,7 +44,9 @@ Signing certificate SHA-256
 
 ## 繁體中文（台灣）
 
-`enhanced-8/` 是 .8 的可重組專案。它等於 .6 加一處修正：非三星裝置的桌布取色改回與官方 v3.1.3 完全相同的做法。三星的取色和手動重新整理沒有更動，也不包含 .7 的免 Root 風格。重組與簽署指令請見 `BUILD.txt`。
+`enhanced-9/` 是 .9 的可重組專案。.9 的行為與 .8 相同，只多了一處三星上的善後（見下一段）。.8 等於 .6 加一處修正：非三星裝置的桌布取色改回與官方 v3.1.3 完全相同的做法。三星的取色和手動重新整理沒有更動，也不包含 .7 的免 Root 風格。重組與簽署指令請見 `BUILD.txt`。
+
+.9 在三星上多做的一件事：如果三星的 Google 調色盤層（`android:SemWT_G_MonetPalette`）是關著的，而紀錄顯示它原本是開著的，套用時會把它重新打開。這是為了收拾兩個測試版（3.1.3-enhanced.9-testA / -testB，versionCode 59）留下的狀態。那兩個測試版用來確認：讀取色調色板（`android:color/system_accent*`、`system_neutral*`）的應用程式，例如 FlClash 和主畫面小工具，在 One UI 上免 Root 能不能跟隨 ColorBlendr。結論是不能：把那一層關掉再打開沒有任何變化；讓它保持關閉時，這些顏色退回預設色，而 Google 應用程式仍然是 ColorBlendr 的配色（2026-12-10 由機主在 Galaxy 實機測試）。這些顏色只來自三星那一層，而改寫它需要系統權限。改動和兩個測試方案都在 `samsung-palette/patch.py`，`samsung-palette/test/` 用一個記錄指令的假 shell 執行封裝後的類別。.9 可直接覆蓋安裝 .8 和兩個測試版。
 
 .6 的問題：非三星裝置沒有走官方的取色流程，而是走了 .6 自己寫的一套。靜態桌布時，它在擷取出的顏色後面又追加了系統回報的顏色（最多三個），所以顏色清單比官方多；讀不到桌布檔案時，它用系統回報的顏色，官方用的是內建桌布；動態桌布而系統沒有回報顏色時，它不會像官方那樣改用桌布縮圖；桌布顏色變化後，它可能保留之前選的顏色，官方是取第一個顏色。.8 裡非三星裝置改走 `StockWallpaperColors`，它是官方 `getWallpaperColors` 的逐行移植；桌布顏色變化後的種子色取第一個顏色。
 
@@ -54,7 +60,9 @@ Signing certificate SHA-256
 
 ## English
 
-`enhanced-8/` is the reassemblable project for .8. It is .6 plus one fix: on devices that are not Samsung, wallpaper colours are picked exactly as the official v3.1.3 picks them. Samsung colour picking and the manual refresh are unchanged, and the rootless styles of .7 are not included. See `BUILD.txt` for the reassembly and signing commands.
+`enhanced-9/` is the reassemblable project for .9. .9 behaves as .8, with one piece of clean-up on Samsung (next paragraph). .8 is .6 plus one fix: on devices that are not Samsung, wallpaper colours are picked exactly as the official v3.1.3 picks them. Samsung colour picking and the manual refresh are unchanged, and the rootless styles of .7 are not included. See `BUILD.txt` for the reassembly and signing commands.
+
+What .9 adds on Samsung: if Samsung's Google-palette layer (`android:SemWT_G_MonetPalette`) is off although it was recorded as originally on, applying switches it back on. This cleans up after two test builds (3.1.3-enhanced.9-testA / -testB, versionCode 59), made to find out whether apps that read the tonal palette (`android:color/system_accent*`, `system_neutral*`), such as FlClash and home-screen widgets, can follow ColorBlendr without root on One UI. They cannot: switching the layer off and on changed nothing, and with the layer left off those colours fell back to the default while Google apps kept the ColorBlendr colours (tested by the owner on a Galaxy, 2026-12-10). Those colours come only from Samsung's layer, and rewriting it needs system privileges. The change and both test variants are in `samsung-palette/patch.py`; `samsung-palette/test/` runs the packaged class with a recording shell. .9 installs over .8 and over both test builds.
 
 What was wrong in .6: devices that are not Samsung did not go through the official routine but through one .6 wrote itself. For a still wallpaper it appended the colours reported by the system (up to three) after the extracted ones, so the colour list was longer than the official one. When the wallpaper file could not be read it used the system-reported colours where the official app uses the built-in wallpaper. For a live wallpaper with no system-reported colours it did not fall back to the wallpaper's thumbnail as the official app does. After the wallpaper colours changed it could keep the colour chosen before, where the official app takes the first colour. In .8 these devices go through `StockWallpaperColors`, a line-for-line port of the official `getWallpaperColors`, and the seed after a change is the first colour.
 
@@ -68,9 +76,14 @@ The port's Java source, tests and scripts are in `stock-wallpaper/`; the same so
 
 ## Changed in .8 (relative to .6)
 
-- `enhanced-8/smali/classes18/com/drdisagree/colorblendr/utils/wallpaper/StockWallpaperColors.smali` (new)
-- `enhanced-8/smali/classes18/com/drdisagree/colorblendr/utils/wallpaper/WallpaperColorUtil$readCurrentWallpaperColors$2.smali`: the branch for devices that are not Samsung in `invokeSuspend()`
-- `enhanced-8/smali/classes18/com/drdisagree/colorblendr/utils/wallpaper/WallpaperColorUtil$refresh$2.smali`: the `nextSeed` call in `invokeSuspend()`
+- `enhanced-9/smali/classes18/com/drdisagree/colorblendr/utils/wallpaper/StockWallpaperColors.smali` (new)
+- `enhanced-9/smali/classes18/com/drdisagree/colorblendr/utils/wallpaper/WallpaperColorUtil$readCurrentWallpaperColors$2.smali`: the branch for devices that are not Samsung in `invokeSuspend()`
+- `enhanced-9/smali/classes18/com/drdisagree/colorblendr/utils/wallpaper/WallpaperColorUtil$refresh$2.smali`: the `nextSeed` call in `invokeSuspend()`
+- Version strings: `AndroidManifest.xml`, `BuildConfig.smali`, `AboutScreenKt.smali`, `CrashLogger.smali`
+
+## Changed in .9 (relative to .8)
+
+- `enhanced-9/smali/classes27/com/drdisagree/colorblendr/utils/manager/backend/SamsungMonetPalette.smali`: the end of `refresh()`
 - Version strings: `AndroidManifest.xml`, `BuildConfig.smali`, `AboutScreenKt.smali`, `CrashLogger.smali`
 
 ## Upstream

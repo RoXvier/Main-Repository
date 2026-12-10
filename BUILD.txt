@@ -1,7 +1,7 @@
 APKEditor 1.4.9
 https://github.com/REAndroid/APKEditor/releases/tag/V1.4.9
 
-java -Xmx1900m -jar APKEditor-1.4.9.jar b -t xml -i enhanced-8 -o ColorBlendr-Enhanced-unsigned.apk -no-cache
+java -Xmx1900m -jar APKEditor-1.4.9.jar b -t xml -i enhanced-9 -o ColorBlendr-Enhanced-unsigned.apk -no-cache
 
 The signing key is stored encrypted. With the passphrase in a file (never commit it):
 
@@ -29,11 +29,15 @@ DX_JAR=<dex2jar>/lib/dx-30.0.2.jar APKEDITOR_JAR=<APKEditor-1.4.9.jar> BASE_APK=
 
 build.sh compiles the helper against the app's own classes. dexify.sh turns the result into smali and prints a directory; copy
 <that directory>/classes/com/drdisagree/colorblendr/utils/wallpaper/StockWallpaperColors.smali
-over the file of the same name in enhanced-8/smali/classes18/com/drdisagree/colorblendr/utils/wallpaper/, then rebuild and sign as above.
+over the file of the same name in enhanced-9/smali/classes18/com/drdisagree/colorblendr/utils/wallpaper/, then rebuild and sign as above.
 
 integrate.py is how enhanced-8 was made from a copy of enhanced-6 (the project in the .6 source archive): it applies the smali and version changes listed in README.md.
 
 python3 integrate.py <pristine enhanced-6> <copy of enhanced-6 to turn into enhanced-8> <directory printed by dexify.sh>
+
+samsung-palette/patch.py is how enhanced-9 was made from that enhanced-8 (variant F, versionCode 60); variants A and B are the two test builds described in README.md.
+
+python3 samsung-palette/patch.py <pristine enhanced-8> <copy of enhanced-8 to turn into enhanced-9> F 60
 
 
 Checking against the official code (no device needed)

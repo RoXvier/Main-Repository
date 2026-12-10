@@ -11,7 +11,7 @@
 
 .field public static final VERSION_CODE:I = 0x33
 
-.field public static final VERSION_NAME:Ljava/lang/String; = "3.1.3-enhanced.8"
+.field public static final VERSION_NAME:Ljava/lang/String; = "3.1.3-enhanced.9"
 
 
 .method static constructor <clinit>()V

@@ -54,7 +54,7 @@ public final class CrashLogger {
         File file = logFile(context);
         String timestamp = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(new Date());
         StringBuilder sb = new StringBuilder();
-        sb.append("---- " + timestamp + " | v3.1.3-enhanced.8 | thread " + thread.getName() + " ----\n");
+        sb.append("---- " + timestamp + " | v3.1.3-enhanced.9 | thread " + thread.getName() + " ----\n");
         sb.append(ExceptionsKt.stackTraceToString(throwable));
         sb.append("\n\n");
         String entry = sb.toString();
