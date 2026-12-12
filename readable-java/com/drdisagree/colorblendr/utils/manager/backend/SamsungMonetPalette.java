@@ -34,10 +34,6 @@ public final class SamsungMonetPalette {
             Utilities.INSTANCE.setSamsungPaletteOriginalState(Boolean.valueOf(isEnabled));
             return true;
         }
-        // enhanced.9: a test build may have left the layer off although it was originally on; put it back.
-        if (!isEnabled && Intrinsics.areEqual(Utilities.INSTANCE.getSamsungPaletteOriginalState(), true)) {
-            function1.invoke("cmd overlay enable android:SemWT_G_MonetPalette");
-        }
         return true;
     }
 

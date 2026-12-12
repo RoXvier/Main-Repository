@@ -1300,7 +1300,7 @@
 
     move-result-object v5
 
-    const-string v11, "3.1.3-enhanced.9"
+    const-string v11, "3.1.3-enhanced.8"
 
     filled-new-array {v11, v5}, [Ljava/lang/Object;
 

@@ -135,7 +135,7 @@
 
     move-result-object v6
 
-    const-string v7, " | v3.1.3-enhanced.9 | thread "
+    const-string v7, " | v3.1.3-enhanced.8 | thread "
 
     invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

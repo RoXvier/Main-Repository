@@ -6,8 +6,9 @@ Usage: patch.py <pristine enhanced-8 dir> <working project dir> <A|B|F> <version
 Only SamsungMonetPalette.refresh changes (plus the version strings):
   A  test: as the official v3.1.3 does: if Samsung's Google-palette layer is on, switch it off, then switch it on.
   B  test: if the layer is on, switch it off and leave it off.
-  F  final 3.1.3-enhanced.9: behaves as enhanced.8 (never switches the layer off); only if the layer is off
-     although it was recorded as originally on (test B left it so), switch it back on.
+  F  the withdrawn 3.1.3-enhanced.9 (versionCode 60): behaves as enhanced.8 (never switches the layer off);
+     only if the layer is off although it was recorded as originally on (test B left it so), switch it back on.
+     Superseded by enhanced.8 with versionCode 61, which is the original .8 code.
 
 Result of A and B on a Galaxy running One UI (reported by the owner, 2026-12-10): A changed nothing; with B
 the colours that home-screen widgets and FlClash read fell back to the default while Google apps kept the
