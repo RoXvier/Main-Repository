@@ -71,6 +71,11 @@ J='java -XX:+UnlockDiagnosticVMOptions -XX:-BytecodeVerificationRemote -XX:-Byte
 $J -cp t/test:t/stubs:mod.jar RoleSeedsTest
 $J -Dstub.sdk=36 -cp t/test:t/shadow:t/stubs:official.jar PluginTest gen/names.properties true
 $J -Dstub.sdk=36 -cp t/test:t/shadow:t/stubs:mod.jar PluginTest gen/names.properties true   # differs only at entries 4 and 8
+python3 test/cmp65.py official.txt mod.txt      # the two PluginTest outputs: differing indexes [4, 8]
+python3 test/zipdiff.py official.apk mod.apk    # changed: classes.dex only (plus the new signature files)
+python3 test/smalidiff.py dec redec             # redec = `d -t raw` of the signed result: plugin class + RoleSeeds.smali only
 ```
+
+Releases done: 0.9.5 (plugin class `uw`), 0.9.6 (`rx`), 0.9.7 (`tx`). The upgrade steps added in 0.9.7 (8 and 9) only replace two fixed colours and leave a Follow system choice alone.
 
 Official APKs: `https://github.com/chen08209/FlClash/releases/download/v<version>/FlClash-<version>-android-arm64.apk`, checksums in `FlClash-<version>-SHA256SUMS` beside it. `build-helper.sh` regenerates `smali/flclashmod/RoleSeeds.smali` when `src/` changes.
