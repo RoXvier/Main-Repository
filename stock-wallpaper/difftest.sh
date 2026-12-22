@@ -39,6 +39,15 @@ for extra in "$@"; do
   python3 -I difftest/compare.py "$OUT/original.txt" "$OUT/$label.txt" || true
 done
 
+# The same states on a Samsung. Differences are expected only where the original reads the built-in
+# wallpaper or a live wallpaper's icon, and where the storage permission is missing.
+for extra in "$@"; do
+  label="${extra%%=*}-samsung"
+  jar="${extra#*=}"
+  java -Dstub.manufacturer=samsung -cp "$OUT/test:$COMMON:$jar" ScenariosKt app "$OUT/$label.txt"
+  python3 -I difftest/compare.py "$OUT/original.txt" "$OUT/$label.txt" || true
+done
+
 # The seed chosen after a change, off Samsung and on it.
 javac --release 8 -Xlint:-options -cp "$BUILD/classes:$BUILD/stubs:$APP_JAR" -d "$OUT/seedtest" difftest/test/SeedTest.java
 for manufacturer in Google Xiaomi samsung SAMSUNG; do

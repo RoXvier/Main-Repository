@@ -15,4 +15,12 @@ public final class WallpaperInfo {
         WallpaperManager.TRACE.add("loadThumbnail pm=" + (pm != null));
         return thumbnail;
     }
+
+    public String getPackageName() {
+        return "com.example.live";
+    }
+
+    public String getServiceName() {
+        return "com.example.live.Service";
+    }
 }

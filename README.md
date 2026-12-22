@@ -1,16 +1,18 @@
-# ColorBlendr Enhanced 3.1.3-enhanced.8
+# ColorBlendr Enhanced 3.1.3-enhanced.9
 
 Branch `colorblendr-enhanced` of this repository holds only ColorBlendr Enhanced; it shares no history with the other branches.
 
-Package `com.drdisagree.colorblendr.samsungfix` · versionCode `61`
+Package `com.drdisagree.colorblendr.samsungfix` · versionCode `62`
 
 Reference APK SHA-256  
-`95e782e17bf09c7a5d9ab81b6a8c13731d9b491541d50e2c1b04eec424d93ec2`
+`b7ca57402a4c7dafdacf4cf91e52ff23930d0f8ac5a3ac44d1951f656a904a0e`
 
 Signing certificate SHA-256  
 `7c99994e53139c22560d38b37824464fa56407f41d9355b698f7bd8cbbdc18c0`
 
 ## 简体中文
+
+**.9（versionCode 62）**：三星上的取色算法也改为与官方相同：不再追加备选颜色，没有合适颜色时用谷歌默认蓝色，壁纸颜色变化后取第一个颜色。保留的只有图片来源（通过 Shizuku 向三星读取真正的壁纸，避免取到图标）和手动刷新。它与已撤回的 .9（versionCode 60）不是同一个版本。工程目录仍叫 `enhanced-8/`；改动由 `stock-wallpaper/samsung-standard.py` 完成。以下是 .8 的说明，其中「三星取色没有改动」只适用于 .8。
 
 `enhanced-8/` 是 .8 的可重组工程。它等于 .6 加一处修正：非三星设备的壁纸取色改回与官方 v3.1.3 完全相同的做法。三星的取色和手动刷新没有改动，也不包含 .7 的免 Root 风格。重组与签名命令见 `BUILD.txt`。
 
@@ -28,6 +30,8 @@ Signing certificate SHA-256
 
 ## 廣東話（香港）
 
+**.9（versionCode 62）**：三星上面嘅取色演算法亦都改為同官方一樣：唔再追加備選顏色，冇合適顏色嗰陣用 Google 預設藍色，牆紙顏色變咗之後攞第一個顏色。保留嘅只有圖片來源（透過 Shizuku 向三星讀取真正嘅牆紙，避免攞到圖示）同手動刷新。佢同已撤回嘅 .9（versionCode 60）唔係同一個版本。工程目錄仍然叫 `enhanced-8/`；改動由 `stock-wallpaper/samsung-standard.py` 完成。以下係 .8 嘅說明，當中「三星取色冇改過」只適用於 .8。
+
 `enhanced-8/` 係 .8 可以重新組裝嘅工程。佢等於 .6 加一處修正：非三星裝置嘅牆紙取色改返同官方 v3.1.3 完全一樣嘅做法。三星嘅取色同手動刷新冇改過，亦都唔包 .7 嘅免 Root 風格。重新組裝同簽名嘅指令喺 `BUILD.txt`。
 
 關於版本號：呢個 .8 嘅 versionCode 係 61。最初發佈嘅 .8 係 58，程式碼完全一樣。中間出過兩個測試版（3.1.3-enhanced.9-testA / -testB，versionCode 59）同一個 .9（versionCode 60，行為同 .8 一樣，已經撤回），所以將 versionCode 提高，令呢個 .8 可以直接覆蓋安裝佢哋。測試嘅結論：讀取色調色板（`android:color/system_accent*`、`system_neutral*`）嘅應用程式，例如官方 FlClash 同主畫面小工具，喺 One UI 上面免 Root 冇辦法跟隨 ColorBlendr。將三星嘅 Google 調色盤層（`android:SemWT_G_MonetPalette`）熄咗再開返完全冇變化；令佢保持熄咗嗰陣，呢啲顏色退返預設色，而 Google 應用程式仍然係 ColorBlendr 嘅配色（2026-12-10 由機主喺 Galaxy 實機測試）。呢啲顏色只係嚟自三星嗰一層，改寫佢需要系統權限。測試用嘅改動留喺 `samsung-palette/patch.py`，唔屬於呢個版本。
@@ -44,6 +48,8 @@ Signing certificate SHA-256
 
 ## 繁體中文（台灣）
 
+**.9（versionCode 62）**：三星上的取色演算法也改為與官方相同：不再追加備選顏色，沒有合適顏色時用 Google 預設藍色，桌布顏色變化後取第一個顏色。保留的只有圖片來源（透過 Shizuku 向三星讀取真正的桌布，避免取到圖示）和手動重新整理。它與已撤回的 .9（versionCode 60）不是同一個版本。專案目錄仍叫 `enhanced-8/`；改動由 `stock-wallpaper/samsung-standard.py` 完成。以下是 .8 的說明，其中「三星取色沒有更動」只適用於 .8。
+
 `enhanced-8/` 是 .8 的可重組專案。它等於 .6 加一處修正：非三星裝置的桌布取色改回與官方 v3.1.3 完全相同的做法。三星的取色和手動重新整理沒有更動，也不包含 .7 的免 Root 風格。重組與簽署指令請見 `BUILD.txt`。
 
 關於版本號：這個 .8 的 versionCode 是 61。最初發佈的 .8 是 58，程式碼完全相同。中間出過兩個測試版（3.1.3-enhanced.9-testA / -testB，versionCode 59）和一個 .9（versionCode 60，行為與 .8 相同，已撤回），所以把 versionCode 提高，讓這個 .8 可以直接覆蓋安裝它們。測試的結論：讀取色調色板（`android:color/system_accent*`、`system_neutral*`）的應用程式，例如官方 FlClash 和主畫面小工具，在 One UI 上免 Root 無法跟隨 ColorBlendr。把三星的 Google 調色盤層（`android:SemWT_G_MonetPalette`）關掉再打開沒有任何變化；讓它保持關閉時，這些顏色退回預設色，而 Google 應用程式仍然是 ColorBlendr 的配色（2026-12-10 由機主在 Galaxy 實機測試）。這些顏色只來自三星那一層，改寫它需要系統權限。測試用的改動留在 `samsung-palette/patch.py`，不屬於這個版本。
@@ -59,6 +65,8 @@ Signing certificate SHA-256
 .8 用 `signing/colorblendr-enhanced.jks` 簽署（別名 `colorblendr-enhanced`，密碼 `colorblendr`）。這個儲存庫是公開的，所以金鑰以加密檔案 `signing/colorblendr-enhanced.jks.enc` 存放，解密口令由 RoXvier 保管，解密指令請見 `BUILD.txt`，與 .7 是同一把金鑰，可以直接覆蓋安裝 .7。.6 及更早版本的簽署金鑰不在這個套件裡，所以 .8 不能覆蓋安裝它們：先在應用程式內備份，解除安裝舊版後再安裝。
 
 ## English
+
+**.9 (versionCode 62)**: the colour algorithm on Samsung is now the official one too: no extra alternatives are appended, Google's default blue is used when no colour is suitable, and the first colour is taken after the wallpaper colours change. Only the image source (the real wallpaper is read from Samsung through Shizuku, so no icon is picked up) and the manual refresh remain. This is not the withdrawn .9 (versionCode 60). The project folder is still named `enhanced-8/`; the change is made by `stock-wallpaper/samsung-standard.py`. What follows describes .8; its "Samsung colour picking is unchanged" applies to .8 only.
 
 `enhanced-8/` is the reassemblable project for .8. It is .6 plus one fix: on devices that are not Samsung, wallpaper colours are picked exactly as the official v3.1.3 picks them. Samsung colour picking and the manual refresh are unchanged, and the rootless styles of .7 are not included. See `BUILD.txt` for the reassembly and signing commands.
 

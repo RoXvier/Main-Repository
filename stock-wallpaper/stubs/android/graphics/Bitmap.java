@@ -50,4 +50,7 @@ public final class Bitmap {
             System.arraycopy(pixels, (y + row) * width + x, out, offset + row * stride, w);
         }
     }
+
+    public void recycle() {
+    }
 }

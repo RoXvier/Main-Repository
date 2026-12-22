@@ -11,4 +11,9 @@ public final class Utilities {
         android.app.WallpaperManager.TRACE.add("storedWallpaperColors");
         return new ArrayList<Integer>(stored);
     }
+
+    /** Used by the Samsung path only: no Shizuku in the test. */
+    public final boolean isShizukuMode() {
+        return false;
+    }
 }

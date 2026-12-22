@@ -1117,6 +1117,8 @@ public final class WallpaperColorUtil {
 
     /* JADX DEBUG: Finally have unexpected throw blocks count: 2, expect 1 */
     /* JADX INFO: Access modifiers changed from: private */
+// enhanced.9: from here on, decodeAndExtract(fd) is StockWallpaperColors.fromImage(fd), readReportedColors(wm) is
+// StockWallpaperColors.reported(wm), and extractSamsungColors is gone. The text below is the .8 reading copy.
     public final ArrayList<Integer> decodeAndExtract(ParcelFileDescriptor fd) {
         boolean z;
         ParcelFileDescriptor.AutoCloseInputStream autoCloseInputStream = new ParcelFileDescriptor.AutoCloseInputStream(ParcelFileDescriptor.dup(fd.getFileDescriptor()));

@@ -17,6 +17,18 @@ public class BitmapFactory {
     public static final Map<FileDescriptor, Bitmap> IMAGES = new IdentityHashMap<FileDescriptor, Bitmap>();
     public static Throwable failDecode;
 
+    private static FileDescriptor lastRead;
+
+    /** Test hook: remembers whose bytes were read last. */
+    public static byte[] bytesOf(FileDescriptor fd) {
+        lastRead = fd;
+        return new byte[] {1, 2, 3};
+    }
+
+    public static Bitmap decodeByteArray(byte[] data, int offset, int length, Options opts) {
+        return decodeFileDescriptor(lastRead, null, opts);
+    }
+
     public static Bitmap decodeFileDescriptor(FileDescriptor fd, Rect outPadding, Options opts) {
         android.app.WallpaperManager.TRACE.add(opts.inJustDecodeBounds ? "decode bounds" : "decode sample=" + opts.inSampleSize);
         if (failDecode instanceof Error) throw (Error) failDecode;

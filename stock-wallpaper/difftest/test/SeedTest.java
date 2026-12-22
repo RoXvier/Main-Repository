@@ -1,5 +1,4 @@
 import com.drdisagree.colorblendr.utils.wallpaper.StockWallpaperColors;
-import com.drdisagree.colorblendr.utils.wallpaper.WallpaperCandidateSelector;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -7,13 +6,11 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * The seed chosen after the wallpaper colours change. Off Samsung it must be the first new colour,
- * as in the original; on Samsung it must be whatever this build's own selector returns.
+ * The seed chosen after the wallpaper colours change: the first new colour, as in the original, on every device.
  * JVM only; never packaged. Run with -Dstub.manufacturer=<name>.
  */
 public class SeedTest {
     public static void main(String[] args) {
-        boolean samsung = StockWallpaperColors.isSamsung();
         Random random = new Random(42);
         int checked = 0;
         for (int round = 0; round < 20000; round++) {
@@ -29,9 +26,7 @@ public class SeedTest {
             if (random.nextInt(3) == 0 && !previous.isEmpty() && !current.isEmpty()) {
                 current.set(random.nextInt(current.size()), previous.get(random.nextInt(previous.size())));
             }
-            int expected = samsung
-                    ? WallpaperCandidateSelector.INSTANCE.nextSeed(previous, current, selected)
-                    : (current.isEmpty() ? selected : current.get(0));
+            int expected = current.isEmpty() ? selected : current.get(0);
             int actual = StockWallpaperColors.nextSeed(previous, current, selected);
             if (expected != actual) {
                 throw new AssertionError("previous=" + previous + " current=" + current + " selected=" + selected
@@ -39,8 +34,7 @@ public class SeedTest {
             }
             checked++;
         }
-        System.out.println("seed after a change, manufacturer=" + android.os.Build.MANUFACTURER
-                + " (samsung branch: " + samsung + "): " + checked + " cases agree");
+        System.out.println("seed after a change, manufacturer=" + android.os.Build.MANUFACTURER + ": " + checked + " cases agree");
     }
 
     private static List<Integer> colours(Random random, int count) {

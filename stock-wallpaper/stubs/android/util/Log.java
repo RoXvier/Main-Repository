@@ -19,4 +19,8 @@ public final class Log {
         android.app.WallpaperManager.TRACE.add("log.e " + msg + " <" + tr.getClass().getSimpleName() + ">");
         return 0;
     }
+
+    public static int i(String tag, String message) {
+        return 0;
+    }
 }

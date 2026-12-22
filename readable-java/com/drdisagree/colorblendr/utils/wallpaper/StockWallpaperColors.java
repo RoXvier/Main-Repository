@@ -10,7 +10,6 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
-import android.os.Build;
 import android.os.ParcelFileDescriptor;
 import android.util.Log;
 
@@ -21,14 +20,18 @@ import com.drdisagree.colorblendr.utils.colors.ColorUtil;
 import com.drdisagree.materialcolorutilities.quantize.QuantizerCelebi;
 import com.drdisagree.materialcolorutilities.score.Score;
 
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
 /**
- * Wallpaper colour picking exactly as the original ColorBlendr v3.1.3 does it, for every
- * device that is not a Samsung. The Samsung path of this build stays in WallpaperColorUtil.
+ * Wallpaper colour picking exactly as the original ColorBlendr v3.1.3 does it. Off Samsung the
+ * whole of read() is used. On Samsung WallpaperColorUtil only decides where the picture comes
+ * from (so that no icon is read); fromImage, reported and nextSeed do the rest, as the original.
  *
  * This is a line-for-line port of the original WallpaperColorUtil.getWallpaperColors and the
  * helpers it uses (see upstream-v3.1.3/.../utils/wallpaper/WallpaperColorUtil.kt); the
@@ -39,13 +42,10 @@ public final class StockWallpaperColors {
     private static final String TAG = "WallpaperColorUtil";
     private static final int SMALL_SIDE = 128;
     private static final int MAX_BITMAP_SIZE = 112;
+    private static final int MAX_IMAGE_BYTES = 64 * 1024 * 1024;
     private static final int MAX_WALLPAPER_EXTRACTION_AREA = MAX_BITMAP_SIZE * MAX_BITMAP_SIZE;
 
     private StockWallpaperColors() {
-    }
-
-    public static boolean isSamsung() {
-        return "samsung".equalsIgnoreCase(Build.MANUFACTURER);
     }
 
     /** The original getWallpaperColors: never empty. */
@@ -81,13 +81,53 @@ public final class StockWallpaperColors {
     }
 
     /**
-     * The seed after the wallpaper colours changed. The original always takes the first new
-     * colour; Samsung keeps this build's own choice.
+     * Colours of an image handed over by Samsung's wallpaper service: decoded, shrunk and scored as
+     * the original does with a still wallpaper. Read into memory first, because the descriptor may
+     * be a pipe. Null if it is not an image. The caller closes the descriptor.
      */
-    public static int nextSeed(List<Integer> previous, List<Integer> current, int selected) {
-        if (isSamsung()) {
-            return WallpaperCandidateSelector.INSTANCE.nextSeed(previous, current, selected);
+    public static ArrayList<Integer> fromImage(ParcelFileDescriptor file) throws IOException {
+        ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+        InputStream input = new ParcelFileDescriptor.AutoCloseInputStream(ParcelFileDescriptor.dup(file.getFileDescriptor()));
+        try {
+            byte[] chunk = new byte[32768];
+            int count;
+            while ((count = input.read(chunk)) >= 0) {
+                if (buffer.size() + count > MAX_IMAGE_BYTES) throw new IOException("Wallpaper exceeds 64 MiB");
+                buffer.write(chunk, 0, count);
+            }
+        } finally {
+            input.close();
         }
+        byte[] bytes = buffer.toByteArray();
+        try {
+            BitmapFactory.Options bounds = new BitmapFactory.Options();
+            bounds.inJustDecodeBounds = true;
+            BitmapFactory.decodeByteArray(bytes, 0, bytes.length, bounds);
+            if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null;
+
+            int smallestSide = Math.min(bounds.outWidth, bounds.outHeight);
+            int sampleSize = 1;
+            while (smallestSide / (sampleSize * 2) >= SMALL_SIDE) sampleSize *= 2;
+
+            BitmapFactory.Options options = new BitmapFactory.Options();
+            options.inSampleSize = sampleSize;
+            Bitmap decoded = BitmapFactory.decodeByteArray(bytes, 0, bytes.length, options);
+            return decoded == null ? null : extractColors(createMiniBitmap(decoded));
+        } catch (OutOfMemoryError e) {
+            Log.e(TAG, "Out of memory decoding wallpaper bitmap", e);
+            return null;
+        }
+    }
+
+    /** The colours the system reports, as the original reads them; null if there are none. */
+    public static ArrayList<Integer> reported(WallpaperManager wallpaperManager) {
+        Set<Integer> colors = new LinkedHashSet<Integer>();
+        addSystemWallpaperColors(colors, wallpaperManager);
+        return colors.isEmpty() ? null : new ArrayList<Integer>(colors);
+    }
+
+    /** The seed after the wallpaper colours changed: the first new colour, on every device. */
+    public static int nextSeed(List<Integer> previous, List<Integer> current, int selected) {
         return current.isEmpty() ? selected : current.get(0).intValue();
     }
 
